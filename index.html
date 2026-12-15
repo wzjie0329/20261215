@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <!-- 禁止手機雙指縮放，避免按虛擬按鈕時畫面亂跳 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>3D 小鎮與 GAME 電玩店</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- 使用本地 lib/three.module.js 設定 importmap，不走外部 CDN -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./lib/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- 全螢幕 3D 小鎮畫布容器 -->
+  <div id="scene-container"></div>
+
+  <!-- 畫面上方中央：破關橫幅（預設隱藏） -->
+  <div id="clear-banner" class="hidden">闖關完成！得分 0 / 3</div>
+
+  <!-- 靠近電玩店門口的提示文字（電腦在下方中央，手機在畫面上方） -->
+  <div id="prompt-banner" class="hidden">按 E 開門</div>
+
+  <!-- 手機版虛擬控制器（左下方向鍵 + 右下圓形 E 鍵） -->
+  <div id="mobile-controls" aria-label="手機操作按鈕">
+    <div class="dpad">
+      <button id="btn-up" class="dpad-btn up" type="button" aria-label="前進">↑</button>
+      <button id="btn-left" class="dpad-btn left" type="button" aria-label="左轉">←</button>
+      <button id="btn-down" class="dpad-btn down" type="button" aria-label="後退">↓</button>
+      <button id="btn-right" class="dpad-btn right" type="button" aria-label="右轉">→</button>
+    </div>
+    <button id="btn-e" class="action-e-btn" type="button" aria-label="開門">E</button>
+  </div>
+
+  <!-- 進店時的黑屏漸變遮罩 -->
+  <div id="blackout-overlay"></div>
+
+  <!-- 蓋在 3D 畫面上方的全螢幕 p5.js 遊戲 iframe -->
+  <iframe id="game-iframe" class="hidden" title="p5.js 電玩店闖關遊戲"></iframe>
+
+  <!-- 主程式模組 -->
+  <script type="module" src="main.js"></script>
+</body>
+</html>
